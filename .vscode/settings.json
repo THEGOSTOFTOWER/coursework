@@ -1,0 +1,20 @@
+{
+  "latex-workshop.latex.autoBuild.run": "onFileChange",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.view.pdf.tab.editorGroup": "right",
+  "latex-workshop.latex.build.enableMagicComments": false,
+  "latex-workshop.latex.recipe.default": "Tectonic",
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "Tectonic",
+      "tools": ["tectonic"]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "tectonic",
+      "command": "C:/Users/thegostoftower/AppData/Local/Programs/Tectonic/tectonic.exe",
+      "args": ["-X", "compile", "--synctex", "--keep-logs", "%DOCFILE_EXT%"]
+    }
+  ]
+}
