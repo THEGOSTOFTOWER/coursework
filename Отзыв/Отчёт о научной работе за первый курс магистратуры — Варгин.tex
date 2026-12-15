@@ -1,0 +1,137 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Noto Serif}}
+\usepackage[a4paper,left=25mm,right=20mm,top=22mm,bottom=21mm]{geometry}
+\usepackage{setspace}
+
+\setstretch{1.08}
+\setlength{\parindent}{1.1cm}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\refname}{Литература}
+\AtBeginDocument{%
+  \ifcsname l@russian\endcsname
+    \language=\csname l@russian\endcsname\relax
+  \fi
+}
+
+\begin{document}
+\small
+
+\begin{center}
+  {\LARGE\bfseries Отчёт о научной работе\par}
+  \vspace{3pt}
+  {\large за первый курс магистратуры\par}
+  \vspace{13pt}
+  {\large
+    «Асинхронное выполнение агентов в мультиагентном методе\\
+    балансировки транспортных потоков»\par}
+\end{center}
+
+\vspace{10pt}
+\noindent
+\begin{tabular*}{\textwidth}{@{}p{.46\textwidth}@{\extracolsep{\fill}}p{.46\textwidth}@{}}
+  \textbf{Студент 521-й группы} & \textbf{Научный руководитель}\\[2pt]
+  Варгин Артём Анатольевич & Степанов Евгений Павлович, к.\,ф.-м.\,н.
+\end{tabular*}
+\par\vspace{8pt}
+\noindent\rule{\textwidth}{0.4pt}
+
+\section*{Обоснование актуальности задачи}
+
+Балансировка транспортных потоков позволяет уменьшить перегрузку
+отдельных каналов и задействовать свободные ресурсы сети. В методе
+MAROH для этого подбираются веса каналов. Каждый агент наблюдает
+свой канал и обменивается скрытыми состояниями с соседями~\cite{maroh}.
+
+При синхронном обмене агент обновляет скрытое состояние после
+получения векторов от всех соседей за предыдущий раунд. Моменты
+готовности к обновлению различаются из-за производительности
+процессоров коммутаторов и задержек передачи по каналам связи.
+Кроме того, в двухуровневом методе SAMAROH-2L агенты могут принимать
+решения после разного числа раундов обмена. В знакомой ситуации
+агент может выбрать действие сразу~\cite{samaroh}. Асинхронный режим
+позволяет исследовать, сколько времени и сообщений можно сэкономить,
+если обновлять состояния, используя ранее полученные значения.
+
+\section*{Описание задачи}
+
+Разработать асинхронный режим обмена скрытыми
+состояниями в MAROH и исследовать, при каких условиях он позволяет
+сократить время принятия решения и объём обмена сообщениями при сопоставимом
+качестве балансировки.
+
+Сеть задана ориентированным графом, каждому направлению
+канала соответствует агент. Агент наблюдает вес и занятую полосу
+своего канала и обменивается векторами только с соседями. Скрытые
+состояния вычисляются обученной сетью передачи сообщений (MPNN),
+которая также определяет действие над весом канала.
+
+Задать правила обновления по доступным состояниям
+соседей и отправки нового вектора скрытых состояний соседям. Агенты начинают шаг одновременно
+и выполняют первое обновление по начальным состояниям всех соседей.
+Дальнейшие обновления выполняются без общего барьера. Для одинаковых
+начальных данных требуется оценить отклонение скрытых состояний
+от синхронной траектории и подобрать пороги обновления и отправки.
+
+\newpage
+\section*{Текущие результаты}
+
+\begin{enumerate}
+  \setlength{\itemsep}{3pt}
+  \item Проведён обзор асинхронных итераций в распределённом
+        и мультиагентном обучении. Для методов поиска неподвижной
+        точки рассмотрены условия сходимости при
+        задержках~\cite{hannah,wu}.
+  \item Составлена формальная постановка задачи.
+\end{enumerate}
+
+\section*{Планы на весенний семестр}
+
+\begin{enumerate}
+  \setlength{\itemsep}{3pt}
+  \item Реализовать асинхронный режим обмена в MAROH.
+  \item Сравнить синхронный и асинхронный режимы на одинаковых исходных
+        данных по времени принятия решения, числу раундов, объёму
+        переданных данных и неравномерности загрузки каналов.
+  \item Исследовать влияние порогов обновления и отправки на
+        отклонение скрытых состояний.
+\end{enumerate}
+
+\begin{thebibliography}{13}
+  \footnotesize
+  \setstretch{1}
+  \setlength{\itemsep}{1pt}
+  \setlength{\parsep}{0pt}
+
+  \bibitem{maroh}
+  Stepanov E. P., Smeliansky R. L., Plakunov A. V., Borisov A. V., Zhu X., Pei J., Yao Z. On fair traffic allocation and efficient utilization of network resources based on MARL // Computer Networks. 2024. Vol. 250. Art. 110540.
+
+  \bibitem{pseudo-net}
+  Smeliansky R., Stepanov E., Garkavy I. Pseudo \(\varepsilon\)-Net Method with Delayed Decisions Based on Representatives and Anti-Representatives for Multi-Agent Stream Classification. Рукопись, 2026.
+
+  \bibitem{samaroh}
+  Stepanov E., Smeliansky R., Garkavy I. Multi-Agent Reinforcement Learning with Two-Layer Control Plane for Traffic Engineering // Mathematics. 2025. Vol. 13, No. 19. Art. 3180.
+
+  \bibitem{hannah}
+  Hannah R., Yin W. On Unbounded Delays in Asynchronous Parallel Fixed-Point Algorithms. arXiv:1609.04746, 2016.
+
+  \bibitem{zhang}
+  Zhang X., Liu J., Zhu Z. Taming Convergence for Asynchronous Stochastic Gradient Descent with Unbounded Delay in Non-Convex Learning. arXiv:1805.09470, 2018.
+
+  \bibitem{wu}
+  Wu X., Magnusson S., Feyzmahdavian H. R., Johansson M. Delay-adaptive step-sizes for asynchronous learning // Proceedings of the 39th International Conference on Machine Learning, PMLR 162. 2022. arXiv:2202.08550.
+
+  \bibitem{min}
+  Min Y., He J., Wang T., Gu Q. Cooperative Multi-Agent Reinforcement Learning: Asynchronous Communication and Linear Function Approximation // Proceedings of the 40th International Conference on Machine Learning, PMLR 202. 2023.
+
+  \bibitem{solodova}
+  Solodova O., Richardson N., Oktay D., Adams R. P. Graph Neural Networks Gone Hogwild // International Conference on Learning Representations (ICLR 2025). 2025. arXiv:2407.00494.
+
+  \bibitem{dudzik}
+  Dudzik A., von Glehn T., Pascanu R., Veličković P. Asynchronous Algorithmic Alignment with Cocycles // Proceedings of the Second Learning on Graphs Conference, PMLR 231. 2024. arXiv:2306.15632.
+
+\end{thebibliography}
+
+\end{document}
